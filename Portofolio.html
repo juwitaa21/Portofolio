@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jujuu | Software Engineer</title>
+  
+  <!-- Google Font: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* Scroll fade */
+    .scroll-fade {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .scroll-fade.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating avatar */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-16px); }
+    }
+    .floating {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    /* Blob background */
+    @keyframes blobFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(20px, -30px) scale(1.05); }
+      50% { transform: translate(-15px, -20px) scale(0.95); }
+      75% { transform: translate(10px, 20px) scale(1.03); }
+    }
+    .blob-animated {
+      animation: blobFloat 20s infinite ease-in-out;
+    }
+
+    /* Project card enhanced */
+    .project-link {
+      display: block;
+      height: 100%;
+      text-decoration: none;
+      color: inherit;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(255, 10, 84, 0.1);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .project-link:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 25px 50px -12px rgba(255, 10, 84, 0.35);
+      border: 1px solid rgba(255, 10, 84, 0.2);
+    }
+    .project-link:active {
+      transform: translateY(-5px) scale(1.01);
+    }
+
+    /* Arrow animation */
+    .arrow-icon {
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
+    .project-link:hover .arrow-icon {
+      transform: translateX(4px);
+    }
+
+    /* Shimmer button */
+    .shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .shimmer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+    }
+    .shimmer:hover::before {
+      left: 100%;
+      transition: left 0.8s ease;
+    }
+  </style>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#fae0e4',
+              100: '#f7cad0',
+              200: '#f9bec7',
+              300: '#fbb1bd',
+              400: '#ff99ac',
+              500: '#ff85a1',
+              600: '#ff7096',
+              700: '#ff5c8a',
+              800: '#ff477e',
+              900: '#ff0a54',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white text-gray-800">
+
+  <!-- Navbar -->
+  <nav id="navbar" class="fixed w-full bg-white/80 backdrop-blur-md z-50 py-4 px-6 flex justify-between items-center transition-all duration-300">
+    <div class="text-2xl font-black bg-gradient-to-r from-primary-900 to-primary-600 bg-clip-text text-transparent">
+      jujuu.
+    </div>
+    <div class="hidden md:flex space-x-7 font-medium">
+      <a href="#home" class="hover:text-primary-700 transition">Home</a>
+      <a href="#about" class="hover:text-primary-700 transition">About</a>
+      <a href="#projects" class="hover:text-primary-700 transition">Work</a>
+      <a href="#contact" class="hover:text-primary-700 transition">Contact</a>
+
+      <div class="hidden md:flex space-x-7 font-medium">
+  <a href="#home" class="hover:text-primary-700 transition">Home</a>
+  <a href="#about" class="hover:text-primary-700 transition">About</a>
+  <a href="#projects" class="hover:text-primary-700 transition">Work</a>
+  <a href="#contact" class="hover:text-primary-700 transition">Contact</a>
+</div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="home" class="min-h-screen flex items-center justify-center px-6 pt-16 pb-20 relative overflow-hidden">
+    <div class="blob-animated blob w-[500px] h-[500px] bg-primary-300 top-10 -left-40 opacity-60 absolute rounded-full blur-3xl"></div>
+    <div class="blob-animated blob w-[400px] h-[400px] bg-primary-400 bottom-10 -right-40 opacity-50 absolute rounded-full blur-3xl" style="animation-delay: -5s;"></div>
+
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <h1 class="scroll-fade text-4xl md:text-6xl font-black mb-4">
+        Hi, I’m <span class="bg-gradient-to-r from-primary-900 to-primary-600 bg-clip-text text-transparent">Jujuu</span>
+      </h1>
+      <p class="scroll-fade text-lg md:text-xl text-gray-600 max-w-2xl mx-auto mb-10 leading-relaxed" style="animation-delay: 0.2s;">
+        A passionate software engineer who builds elegant, scalable web apps with love and clean code.
+      </p>
+      <div class="scroll-fade flex flex-col sm:flex-row justify-center gap-5" style="animation-delay: 0.4s;">
+        <a href="#projects" class="shimmer px-8 py-4 bg-gradient-to-r from-primary-900 to-primary-700 text-white font-bold rounded-xl shadow-lg block w-fit mx-auto">
+          View My Projects
+        </a>
+        <a href="#contact" class="scroll-fade px-8 py-4 border-2 border-primary-900 text-primary-900 font-bold rounded-xl hover:bg-primary-50 transition" style="animation-delay: 0.6s;">
+          Get In Touch
+        </a>
+      </div>
+      
+      <div class="scroll-fade mt-16" style="animation-delay: 0.8s;">
+        <div class="inline-block p-3 bg-gradient-to-br from-primary-300 to-primary-500 rounded-full">
+          <div class="bg-white rounded-full p-1 shadow-2xl">
+            <img 
+              src="img/jujuuu.jpeg" 
+              alt="Jujuu"
+              class="rounded-full w-56 h-56 object-cover border-4 border-white floating"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-28 px-6 bg-white">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="scroll-fade text-3xl md:text-4xl font-black text-primary-900 mb-4">About Me</h2>
+      <div class="scroll-fade w-24 h-1 bg-gradient-to-r from-primary-900 to-primary-500 mx-auto rounded-full mb-10"></div>
+      <p class="scroll-fade text-gray-700 leading-relaxed mb-6 text-lg">
+        I'm Jujuu — I am a vocational high school student who attends Telkom Schools Malang
+      </p>
+      <p class="scroll-fade text-gray-700 leading-relaxed mb-10 text-lg" style="animation-delay: 0.2s;">
+       here I majored in RPL, the reason I took this major was to learn about the world of technology and how to work with the WEB
+      </p>
+    </div>
+  </section>
+
+  <!-- Projects (FULLY CLICKABLE) -->
+  <!-- Projects (FULLY CLICKABLE with UI/UX, Java, HTML, DB) -->
+<section id="projects" class="py-28 px-6 bg-primary-50">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16">
+      <h2 class="scroll-fade text-3xl md:text-4xl font-black text-primary-900 mb-4">Featured Work</h2>
+      <div class="scroll-fade w-24 h-1 bg-gradient-to-r from-primary-900 to-primary-500 mx-auto rounded-full"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <!-- Project 1: UI/UX Design -->
+      <a href="https://dribbble.com/jujuu" target="_blank" rel="noopener noreferrer" class="project-link block">
+        <div class="rounded-t-2xl overflow-hidden h-56">
+          <img 
+            src=img/p1.jpeg 
+            alt="UI/UX Design Portfolio"
+            class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+          />
+        </div>
+        <div class="p-6 bg-white rounded-b-2xl">
+          <h3 class="text-xl font-bold text-primary-800 mb-2">UI/UX Design</h3>
+          <p class="text-gray-600 mb-4">User-centered interfaces, wireframes, and interactive prototypes for web & mobile apps.</p>
+          <span class="text-primary-700 font-semibold inline-flex items-center">
+            View on Dribbble <i class="fas fa-arrow-right ml-2 arrow-icon"></i>
+          </span>
+        </div>
+      </a>
+
+      <!-- Project 2: Java Backend -->
+      <a href="https://github.com/jujuu/java-ecommerce-api" target="_blank" rel="noopener noreferrer" class="project-link block" style="animation-delay: 0.2s;">
+        <div class="rounded-t-2xl overflow-hidden h-56">
+          <img 
+            src="img/java.jpeg" 
+            alt="Java Backend System"
+            class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+          />
+        </div>
+        <div class="p-6 bg-white rounded-b-2xl">
+          <h3 class="text-xl font-bold text-primary-800 mb-2">Java Backend</h3>
+          <p class="text-gray-600 mb-4">RESTful APIs built with Spring Boot, JWT auth, and microservices architecture.</p>
+          <span class="text-primary-700 font-semibold inline-flex items-center">
+            View on GitHub <i class="fas fa-arrow-right ml-2 arrow-icon"></i>
+          </span>
+        </div>
+      </a>
+
+      <!-- Project 3: HTML/CSS Frontend -->
+      <a href="https://jujuu-portfolio.netlify.app" target="_blank" rel="noopener noreferrer" class="project-link block" style="animation-delay: 0.4s;">
+        <div class="rounded-t-2xl overflow-hidden h-56">
+          <img 
+            src="img/p3.jpeg" 
+            alt="HTML CSS Frontend Projects"
+            class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+          />
+        </div>
+        <div class="p-6 bg-white rounded-b-2xl">
+          <h3 class="text-xl font-bold text-primary-800 mb-2">Frontend (HTML/CSS)</h3>
+          <p class="text-gray-600 mb-4">Responsive websites built with semantic HTML, Tailwind CSS, and modern JavaScript.</p>
+          <span class="text-primary-700 font-semibold inline-flex items-center">
+            Live Demo <i class="fas fa-arrow-right ml-2 arrow-icon"></i>
+          </span>
+        </div>
+      </a>
+
+      <!-- Project 4: Database System -->
+      <a href="https://github.com/jujuu/ecommerce-database" target="_blank" rel="noopener noreferrer" class="project-link block" style="animation-delay: 0.6s;">
+        <div class="rounded-t-2xl overflow-hidden h-56">
+          <img 
+            src="img/p4.jpeg" 
+            alt="Database Design & Management"
+            class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+          />
+        </div>
+        <div class="p-6 bg-white rounded-b-2xl">
+          <h3 class="text-xl font-bold text-primary-800 mb-2">Database Systems</h3>
+          <p class="text-gray-600 mb-4">Relational database design (MySQL, PostgreSQL), ERD, and query optimization.</p>
+          <span class="text-primary-700 font-semibold inline-flex items-center">
+            View Schema <i class="fas fa-arrow-right ml-2 arrow-icon"></i>
+          </span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-28 px-6 bg-white">
+    <div class="max-w-2xl mx-auto text-center">
+      <h2 class="scroll-fade text-3xl md:text-4xl font-black text-primary-900 mb-4">Let’s Build Something Amazing</h2>
+      <div class="scroll-fade w-24 h-1 bg-gradient-to-r from-primary-900 to-primary-500 mx-auto rounded-full mb-8"></div>
+      <p class="scroll-fade text-gray-700 mb-10 text-lg">
+        Have a project in mind? Want to collaborate? Or just say hi?
+      </p>
+      <a href="mailto:hello@jujuu.dev" class="scroll-fade shimmer inline-block px-10 py-4 bg-gradient-to-r from-primary-900 to-primary-700 text-white font-bold rounded-xl shadow-xl">
+        Send Me an Email
+      </a>
+    </div>
+  </section>
+
+  <footer class="py-8 text-center text-gray-600 bg-primary-100">
+    <p>© 2026 Jujuu. Made with ❤️, pink energy, and endless coffee.</p>
+  </footer>
+
+  <!-- Scroll Reveal -->
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        nav.classList.add('bg-white', 'shadow-md');
+      } else {
+        nav.classList.remove('bg-white', 'shadow-md');
+      }
+    });
+
+    // Scroll fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.scroll-fade').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+<!-- Floating WhatsApp Feedback Button -->
+<a 
+  href="https://wa.me/6285854328376?text=Hi%20Jujuu!%20I%20saw%20your%20portfolio%20and%20wanted%20to%20share%20some%20feedback.%20Great%20work!" 
+  target="_blank"
+  rel="noopener noreferrer"
+  class="fixed bottom-6 right-6 w-14 h-14 bg-primary-900 text-white rounded-full flex items-center justify-center shadow-lg hover:shadow-2xl hover:bg-primary-800 active:scale-95 transition-all duration-300 z-50 animate-pulse"
+  aria-label="Kirim feedback via WhatsApp"
+>
+  <i class="fab fa-whatsapp text-2xl"></i>
+</a>
+
+<style>
+  /* Animasi pulse lembut agar tidak terlalu mengganggu */
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  .animate-pulse {
+    animation: pulse 2s infinite;
+  }
+</style>
+<!-- Floating Gmail Button -->
+<a 
+  href="mailto:dwinurainijuwita@gmail.com" 
+  class="fixed bottom-6 left-6 w-14 h-14 bg-primary-900 text-white rounded-full flex items-center justify-center shadow-lg hover:shadow-2xl hover:bg-primary-800 active:scale-95 transition-all duration-300 z-50"
+  aria-label="Kirim email ke Jujuu"
+>
+  <i class="fas fa-envelope text-xl"></i>
+</a>
+
+</body>
+</html>
